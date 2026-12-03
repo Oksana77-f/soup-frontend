@@ -1,0 +1,340 @@
+@font-face {
+  font-family: Onest;
+  src: url('../fonts/onest-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: Onest;
+  src: url('../fonts/onest-latin-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: Onest;
+  src: url('../fonts/onest-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Onest;
+  src: url('../fonts/onest-cyrillic-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#eeeef0, #0e0a0b);
+  --tile: light-dark(#ffffff, #1b1415);
+  --ink: light-dark(#111113, #fff6ef);
+  --ink-soft: light-dark(#56565e, #c0aea8);
+  --line: light-dark(#dcdce0, #3b2d2d);
+  --accent: light-dark(#c0512d, #ff6a2e);
+  --on-accent: light-dark(#ffffff, #1b0a05);
+
+  --edge: clamp(0.75rem, 2vw, 1.5rem);
+  --gap: 0.75rem;
+  --link-padding: 0.875rem;
+  --pad: clamp(1.25rem, 2.2vw, 2rem);
+  --radius: 1.25rem;
+
+  font-family: Onest, system-ui, sans-serif;
+  line-height: 1.5;
+  background: var(--page);
+  color: var(--ink);
+  scroll-padding-block-start: 1rem;
+}
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+body {
+  /* Any text from the data may be one very long word. */
+  overflow-wrap: anywhere;
+}
+/* Content in the middle column. The first screen takes all three. */
+#app,
+.home {
+  display: grid;
+  grid-template-columns: minmax(var(--edge), 1fr) minmax(0, 91rem) minmax(var(--edge), 1fr);
+  row-gap: var(--gap);
+}
+#app > *,
+.home > * {
+  grid-column: 2;
+  min-width: 0;
+}
+#app > .home {
+  grid-column: 1 / -1;
+}
+ul {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+  white-space: pre-line;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+label {
+  cursor: pointer;
+}
+[hidden],
+div:empty {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+h1[tabindex]:focus {
+  outline: none;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.button {
+  display: inline-block;
+  justify-self: start;
+  max-width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+.button:hover {
+  background: light-dark(#a8431f, #ff8a58);
+}
+
+/* The status: a circle that is as full as the project is finished. */
+[data-status] {
+  --status: light-dark(#6a6a73, #a8938c);
+}
+[data-status='released'] {
+  --status: light-dark(#12803c, #ff6a2e);
+}
+[data-status='beta'] {
+  --status: light-dark(#a35a00, #ff6a2e);
+}
+.status {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.status span {
+  min-width: 0;
+}
+.status-dot {
+  flex: none;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  margin-block-start: 0.3125rem;
+  fill: none;
+}
+.status-dot-ring {
+  stroke: var(--status);
+  stroke-width: 2;
+}
+[data-status='released'] .status-dot path,
+[data-status='beta'] .status-dot-half {
+  fill: var(--status);
+}
+
+/* Light theme: transparent rings that get deeper to the middle.
+   Dark theme: the colours of the waves on the first screen, brighter to the middle. */
+.ripples {
+  width: 100%;
+  height: 100%;
+}
+.ripples path {
+  fill: light-dark(
+    oklch(66% 0.24 var(--hue) / 0.15),
+    color-mix(in oklch, #ff5d10 calc(6% + 94% * var(--depth) * var(--depth)), #360105)
+  );
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  background: light-dark(#fff3ee, #1d0709);
+}
+.art:is([data-status='archived'], [data-status='other']) {
+  filter: grayscale(0.85);
+}
+.art .ripples {
+  position: absolute;
+  inset: 0;
+}
+.art img {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+}
+.art .art-logo {
+  width: 8rem;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 0.875rem 0 0.25rem;
+}
+.page-header h1 {
+  min-width: 0;
+  font-size: 1rem;
+}
+.company-name {
+  min-width: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.page-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-inline-start: -0.875rem;
+}
+.page-header nav > * {
+  padding: 0.625rem var(--link-padding);
+  border: 0;
+  border-radius: 1.5rem;
+  background: none;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.page-header nav > :hover {
+  background: var(--tile);
+}
+
+/* Dark in both themes. */
+.page-footer {
+  --ink: #fff6ef;
+  --pointer-x: 0;
+  --pointer-y: 0;
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: subgrid;
+  gap: 2.5rem 0;
+  margin-block-start: 2rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  overflow: clip;
+  background: #1c0905;
+  color: var(--ink);
+}
+#app > .page-footer {
+  grid-column: 1 / -1;
+}
+.page-footer > * {
+  grid-column: 2;
+  min-width: 0;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 2rem;
+}
+.footer-columns h2 {
+  padding-block-end: 0.5rem;
+  color: #ff8a4d;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+.footer-columns li > * {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 0.3125rem;
+  font-size: 1.125rem;
+}
+.page-footer .wordmark {
+  --max-size: max(6rem, (100svh - 22rem) / (0.36 + 0.92 * var(--lines)));
+  --copy-above: #5e1c09;
+  --copy-below: #3b1007;
+  color: #ff6a24;
+}
+
+.load-error {
+  padding: 4rem 0;
+}
+
+/* Name and links on one line of a phone. */
+@media (max-width: 30rem) {
+  :root {
+    --link-padding: 0.5rem;
+  }
+  .page-header {
+    gap: 0.25rem 0.5rem;
+  }
+  .page-header nav {
+    gap: 0;
+    margin-inline: -0.5rem 0;
+  }
+  .page-header nav > * {
+    font-size: 0.9375rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

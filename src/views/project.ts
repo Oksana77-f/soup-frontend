@@ -1,0 +1,119 @@
+import { projectArt } from '../art';
+import type { Link, Project } from '../data';
+import { dataParagraphs, dataText, h, headingSize } from '../dom';
+import { projectHref } from '../router';
+import { statusBadge, statusText } from '../status';
+import { imageSource } from '../url';
+import { dataLink, highlightList, linkKind } from './parts';
+
+export function projectView(project: Project): HTMLElement {
+  const mainLink = project.links.find((link) => link.href);
+  return h(
+    'main',
+    { class: 'project' },
+    h(
+      'header',
+      { class: 'project-header' },
+      statusBadge(project.status),
+      h('h1', { tabindex: '-1', dir: 'auto', 'data-size': headingSize(project.name) }, project.name),
+      dataText('p', project.tagline, 'project-tagline'),
+      dataText('p', project.summary, 'project-summary'),
+      mainLink ? dataLink(mainLink, 'button') : null,
+    ),
+    projectArt(project),
+    h('aside', { 'aria-label': 'Facts and links' }, facts(project), links(project.links)),
+    h(
+      'div',
+      { class: 'project-content' },
+      highlightList(project.highlights),
+      install(project.install),
+      features(project),
+      section('In more detail', dataParagraphs(project.description)),
+    ),
+  );
+}
+
+export function missingProjectView(): HTMLElement {
+  return h(
+    'main',
+    { class: 'project' },
+    h(
+      'header',
+      { class: 'project-header' },
+      h('h1', { tabindex: '-1' }, 'There is no project at this address'),
+      h('a', { class: 'button', href: '#/projects' }, 'See all projects'),
+    ),
+  );
+}
+
+function install(command: string | null): HTMLElement | null {
+  if (command === null) return null;
+  const code = h('code', {}, command);
+  const button = h('button', { class: 'button', type: 'button' }, 'Copy');
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+      button.textContent = 'Copied';
+      setTimeout(() => (button.textContent = 'Copy'), 2000);
+    } catch {
+      getSelection()?.selectAllChildren(code); // Ready for Ctrl+C.
+    }
+  });
+  return h('section', { class: 'install' }, h('h2', {}, 'Install'), code, button);
+}
+
+function features(project: Project): HTMLElement | null {
+  const items = project.features.map((feature) =>
+    h('li', {}, dataText('h3', feature.title), dataText('p', feature.text)),
+  );
+  return items.length > 0 ? section('What it can do', [h('ul', { class: 'features' }, ...items)]) : null;
+}
+
+function facts(project: Project): HTMLElement {
+  const related = (projects: Project[]) =>
+    projects.map((other) => h('a', { href: projectHref(other.id), dir: 'auto' }, other.name));
+  return h(
+    'dl',
+    { class: 'facts' },
+    ...fact('Can I use it today?', [
+      dataText('span', statusText(project.status, 'answer')),
+      dataText('span', project.statusNote),
+    ]),
+    ...fact('Who it is for', [dataText('span', project.audience)]),
+    ...fact('Part of', related(project.parent ? [project.parent] : [])),
+    ...fact('Includes', related(project.children)),
+    ...fact('Category', [dataText('span', project.category)]),
+    ...fact('Tags', project.tags.map((tag) => dataText('span', tag))),
+    ...fact('License', [dataText('span', project.license)]),
+    ...fact('Last update', [dataText('span', project.updated)]),
+    ...fact('Picture', [remoteImage(project.image)]),
+  );
+}
+
+function fact(name: string, values: (HTMLElement | null)[]): HTMLElement[] {
+  const present = values.filter((value) => value !== null);
+  return present.length > 0 ? [h('div', {}, h('dt', {}, name), h('dd', {}, ...present))] : [];
+}
+
+function remoteImage(image: string | null): HTMLElement | null {
+  const source = imageSource(image);
+  return source?.type === 'remote'
+    ? h('a', { href: source.href, rel: 'noopener' }, `See it on ${source.host}`)
+    : null;
+}
+
+function links(items: Link[]): HTMLElement | null {
+  if (items.length === 0) return null;
+  return h(
+    'ul',
+    { class: 'project-links' },
+    ...items.map((link) => {
+      const kind = linkKind(link);
+      return h('li', {}, dataLink(link), kind && kind !== link.label && h('span', {}, kind));
+    }),
+  );
+}
+
+function section(title: string, content: HTMLElement[]): HTMLElement | null {
+  return content.length > 0 ? h('section', {}, h('h2', {}, title), ...content) : null;
+}

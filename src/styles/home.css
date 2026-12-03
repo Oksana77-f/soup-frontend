@@ -1,0 +1,356 @@
+/* White text on the huge name. The letters are red in the light theme and dark in the dark one. */
+.hero {
+  --ink: #fff;
+  --pointer-x: 0;
+  --pointer-y: 0;
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: end;
+  gap: 1.75rem 0;
+  min-height: calc(min(100svh, 47rem) - 4.5rem);
+  padding-block: 1rem 1.75rem;
+  color: var(--ink);
+}
+.home > .hero {
+  grid-column: 1 / -1;
+}
+.hero > * {
+  grid-column: 2;
+  min-width: 0;
+}
+/* The picture also lies behind the page header. */
+.hero > .hero-stage {
+  grid-column: 1 / -1;
+  --above: 12rem;
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--above) * -1) 0 0;
+  padding: calc(var(--above) - 2.5rem) max(var(--edge), (100% - 91rem) / 2) 0;
+  overflow: clip;
+  background: linear-gradient(165deg, #ff8a3d, #f4500f 75%);
+}
+/* Darkens the lower part, so that the text is easy to read. */
+.hero-stage::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(190 44 0 / 0.5) 40%, rgb(176 38 0 / 0.92) 80%);
+}
+.hero-stage .wordmark {
+  --max-size: max(6rem, (min(100svh, 62rem) - 13rem) / (0.36 + 0.92 * var(--lines)));
+  color: light-dark(#c52c02, #1c0905);
+}
+.page-header:has(+ .home) {
+  position: relative;
+  z-index: 1;
+  color: #1c0905;
+}
+.page-header:has(+ .home) nav > :hover {
+  background: rgb(255 255 255 / 0.25);
+}
+.hero-text {
+  display: grid;
+  gap: 1.125rem;
+}
+.hero-tagline {
+  font-size: clamp(2.125rem, min(6.6vw, 11.2svh), 6.25rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  text-shadow: 0 0.02em 0.35em rgb(110 18 0 / 0.55);
+  text-wrap: balance;
+}
+.hero-tagline[data-size='long'] {
+  font-size: clamp(1.625rem, min(3.6vw, 6svh), 3.5rem);
+}
+.hero-intro {
+  max-width: 60rem;
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.4;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1.25rem 2rem;
+}
+.overview li {
+  display: grid;
+  gap: 0.125rem;
+  align-content: start;
+  min-width: 0;
+}
+.overview [data-status],
+.overview li {
+  --status: var(--ink);
+}
+.overview a {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.projects > h2 {
+  padding: clamp(2.5rem, 6vw, 5rem) 0 1.75rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.filters {
+  display: grid;
+  gap: 0.75rem;
+  padding-block-end: 1.25rem;
+}
+.chips,
+.filter-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.chips label {
+  position: relative;
+}
+.chips input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.chips span,
+.filter-fields > * {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.125rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--tile);
+}
+.chips :checked + span {
+  background: var(--ink);
+  color: var(--page);
+}
+.chips :focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.filter-fields input {
+  flex: 0 1 20rem;
+}
+.filters > p:empty {
+  position: absolute;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.card {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  border-radius: var(--radius);
+  background: var(--tile);
+}
+.card-layout {
+  display: flex;
+  flex-direction: column;
+}
+.card .art {
+  flex: 1 0 11rem;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.card-text {
+  display: grid;
+  gap: 0.875rem;
+  align-content: start;
+  min-width: 0;
+  padding: var(--pad);
+}
+.card h3 {
+  font-size: 1.75rem;
+}
+.card h3 a {
+  text-decoration: none;
+}
+/* The whole card opens the project. */
+.card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.card h3 a:focus-visible {
+  outline: none;
+}
+.card h3 a:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.card:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.card-featured h3 {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+}
+.card .highlights {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 1rem;
+  padding-block: 0.5rem;
+}
+.card .highlights b {
+  font-size: 1.625rem;
+}
+.card .highlights span {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.card-featured .card-summary {
+  font-size: 1.125rem;
+}
+.card-audience,
+.card-note {
+  color: var(--ink-soft);
+}
+.card-audience b {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@container (min-width: 40rem) {
+  .card-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .card-audience {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+  }
+  .card-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  }
+  .card .art {
+    order: 1;
+    min-height: 20rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+}
+
+.links > h2 {
+  padding-block-end: 1.75rem;
+}
+.link-groups {
+  columns: 16rem;
+  column-gap: 2.5rem;
+  padding: var(--pad) var(--pad) 0;
+  border-radius: var(--radius);
+  background: var(--tile);
+}
+.link-groups > section {
+  break-inside: avoid;
+  padding-block-end: 2rem;
+}
+.link-groups h3 {
+  padding-block-end: 0.75rem;
+  font-size: 1.375rem;
+}
+.link-groups li {
+  display: grid;
+  padding-block: 0.375rem;
+  border-block-start: 1px solid var(--line);
+}
+/* Large enough for a finger. */
+.link-groups li > a {
+  justify-self: start;
+  max-width: 100%;
+  padding-block: 0.1875rem;
+}
+.link-groups li > a:first-child {
+  font-weight: 500;
+}
+.link-project {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.link-project:hover {
+  text-decoration: underline;
+}
+.link-groups summary {
+  padding-block: 0.625rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.about {
+  display: grid;
+  gap: 1rem 2rem;
+  padding-block: clamp(2.5rem, 6vw, 5rem) 0;
+}
+.projects {
+  padding-block-end: clamp(2.5rem, 6vw, 5rem);
+}
+.links > h2,
+.about h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+.about div {
+  display: grid;
+  gap: 1rem;
+  max-width: 60ch;
+  font-size: 1.25rem;
+}
+
+@media (min-width: 44rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card {
+    grid-column: span var(--tablet-span);
+  }
+}
+@media (min-width: 60rem) {
+  .hero {
+    min-height: calc(min(100svh, 62rem) - 4.5rem);
+  }
+  .about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+@media (min-width: 70rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .card {
+    grid-column: span var(--desktop-span);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ripples path {
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card:hover .ripples path {
+    transform: rotate(14deg) scale(1.15);
+  }
+  .card-returned {
+    animation: returned 1.6s ease-out;
+  }
+  @keyframes returned {
+    from {
+      box-shadow: 0 0 0 4px var(--accent);
+    }
+  }
+}
+
+/* The overview links lead here. The margin keeps the drawing above in view. */
+.card .status {
+  scroll-margin-block-start: 14rem;
+}

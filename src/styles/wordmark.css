@@ -1,0 +1,83 @@
+/* The company name with two copies behind it. As wide as its place allows. */
+.wordmark {
+  container-type: inline-size;
+}
+.wordmark-name {
+  --copy-shift: 0.3em;
+  position: relative;
+  max-width: calc(var(--width) * 1em);
+  margin-inline: auto;
+  /* The padding holds the parts of the letters that are taller than the line. */
+  padding-block: 0.18em;
+  font-size: min(99cqi / var(--width), var(--max-size));
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  text-align: center;
+  text-wrap: wrap;
+}
+.wordmark-name {
+  unicode-bidi: plaintext;
+}
+.wordmark-name [data-text]::before {
+  content: attr(data-text);
+}
+.wordmark-name::before,
+.wordmark-name::after {
+  content: attr(data-copy);
+  content: attr(data-copy) / '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  padding: inherit;
+  transition: translate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wordmark-name::before {
+  color: var(--copy-above, #ffa05e);
+  translate: calc(var(--pointer-x) * -1.2rem) calc(var(--copy-shift) * -1 + var(--pointer-y) * -0.5rem);
+}
+.wordmark-name::after {
+  color: var(--copy-below, #e8430d);
+  translate: calc(var(--pointer-x) * 1.2rem) calc(var(--copy-shift) + var(--pointer-y) * 0.5rem);
+}
+
+/* The ring is drawn over the letter. */
+.ring {
+  position: relative;
+  padding-inline: 0.05em;
+  color: transparent;
+}
+.ring::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.375em;
+  inset-inline-start: calc(50% - 0.305em);
+  width: 0.62em;
+  aspect-ratio: 1;
+  background: url('../wordmark/ring.webp') center / contain no-repeat;
+}
+.ring-capital::after {
+  inset-block-start: 0.225em;
+  inset-inline-start: calc(50% - 0.425em);
+  width: 0.8em;
+}
+.ring-dot {
+  display: inline-block;
+  width: 0.4em;
+  aspect-ratio: 1;
+  margin-inline-start: 0.06em;
+  background: url('../wordmark/ring.webp') center / contain no-repeat;
+  vertical-align: -0.02em;
+}
+.ring::after,
+.ring-dot {
+  rotate: calc(var(--pointer-x) * 50deg);
+  filter: drop-shadow(0 0.05em 0.06em rgb(90 15 0 / 0.5));
+  transition: rotate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 60rem) {
+  .wordmark-name {
+    --copy-shift: 0.25em;
+  }
+}

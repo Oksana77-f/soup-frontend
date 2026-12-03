@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="./src/fonts/onest-latin.woff2" crossorigin />
+    <link rel="preload" as="fetch" href="./site.json" crossorigin />
+    <script>
+      // Applied before the first paint so a saved theme does not flash.
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>This page needs JavaScript to show its content.</noscript>
+  </body>
+</html>

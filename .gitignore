@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist.zip
+reports/
+# Working notes and the original kit archive
+kit/
+ЗАДАНИЕ.md
+variants/
