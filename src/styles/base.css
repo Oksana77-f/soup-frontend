@@ -289,22 +289,42 @@ h1[tabindex]:focus {
   grid-column: 2;
   min-width: 0;
 }
-.footer-columns {
+.footer-links > section {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-  gap: 2.25rem 2rem;
+  gap: 0.125rem 2rem;
+  align-items: baseline;
+  padding-block: 0.625rem;
+  border-block-end: 1px solid #40180c;
 }
-.footer-columns h2 {
-  padding-block-end: 0.5rem;
+.footer-links h2 {
   color: #ff8a4d;
   font-size: 1.25rem;
   letter-spacing: -0.02em;
 }
-.footer-columns li > * {
+.footer-links h2 a {
+  text-decoration: none;
+}
+.footer-links h2 a:hover {
+  text-decoration: underline;
+}
+.footer-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  min-width: 0;
+}
+.footer-links li {
+  min-width: 0;
+}
+.footer-links li > * {
   display: inline-block;
   max-width: 100%;
   padding-block: 0.3125rem;
-  font-size: 1rem;
+}
+@media (min-width: 44rem) {
+  .footer-links > section {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  }
 }
 .page-footer .wordmark {
   --max-size: max(6rem, (100svh - 22rem) / (0.36 + 0.92 * var(--lines)));

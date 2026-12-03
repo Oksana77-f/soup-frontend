@@ -33,9 +33,9 @@ export function pageFooter({ company, projects }: Site): HTMLElement {
     { class: 'page-footer', id: '/contact' },
     h(
       'div',
-      { class: 'footer-columns' },
-      ...projectColumns(projects),
-      column('Contact', [email, ...company.links].map((link) => (link ? dataLink(link) : null))),
+      { class: 'footer-links' },
+      ...projectRows(projects),
+      row('Contact', [email, ...company.links].map((link) => (link ? dataLink(link) : null))),
     ),
     wordmark(company.name),
   );
@@ -44,9 +44,9 @@ export function pageFooter({ company, projects }: Site): HTMLElement {
 }
 
 /** The links of every project under its name. */
-function projectColumns(projects: Project[]): (HTMLElement | null)[] {
+function projectRows(projects: Project[]): (HTMLElement | null)[] {
   if (projects.length > MAX_PROJECTS_IN_FOOTER) {
-    return [column('Projects', [h('a', { href: '#/projects' }, `All ${projects.length} projects`)])];
+    return [row('Projects', [h('a', { href: '#/projects' }, `All ${projects.length} projects`)])];
   }
   return projects.map((project) =>
     h(
@@ -58,7 +58,7 @@ function projectColumns(projects: Project[]): (HTMLElement | null)[] {
   );
 }
 
-function column(title: string, links: (HTMLElement | null)[]): HTMLElement | null {
+function row(title: string, links: (HTMLElement | null)[]): HTMLElement | null {
   const list = linkList(links);
   return list && h('section', {}, h('h2', {}, title), list);
 }
