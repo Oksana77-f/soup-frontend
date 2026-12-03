@@ -310,7 +310,23 @@ h1[tabindex]:focus {
   --max-size: max(6rem, (100svh - 22rem) / (0.36 + 0.92 * var(--lines)));
   --copy-above: #5e1c09;
   --copy-below: #3b1007;
-  color: #ff6a24;
+  z-index: -1;
+  margin-block-start: -4.5vw; /* Closer to the links, and behind them. */
+}
+/* Out of focus, so that the ring stands out. A shadow is drawn instead of the letters. */
+.page-footer .wordmark-name,
+.page-footer .wordmark-name::before,
+.page-footer .wordmark-name::after {
+  color: transparent;
+}
+.page-footer .wordmark-name > :not(.ring) {
+  text-shadow: 0 0 0.075em #ff6a24;
+}
+.page-footer .wordmark-name::before {
+  text-shadow: 0 0 0.13em var(--copy-above);
+}
+.page-footer .wordmark-name::after {
+  text-shadow: 0 0 0.13em var(--copy-below);
 }
 
 .load-error {
