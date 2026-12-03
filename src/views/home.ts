@@ -6,7 +6,6 @@ import { STATUSES, STATUS_KEYS, statusBadge, statusDot, statusKey, statusText, t
 import { followPointer, wordmark } from '../wordmark';
 import { filterBar } from './filters';
 import { cardSpans } from './grid';
-import { linkDirectory } from './links';
 import { highlightList } from './parts';
 
 /** With more projects the overview on the first screen shows totals, not names. */
@@ -32,7 +31,6 @@ export function homeView({ company, projects }: Site): HTMLElement {
       filterBar(projects, (matching) => cards.replaceChildren(...projectCards(matching))),
       cards,
     ),
-    linkDirectory(projects),
     about(hasIntro ? paragraphs.slice(1) : paragraphs),
   );
 }

@@ -1,29 +1,21 @@
 import type { Highlight, Link } from '../data';
 import { dataText, h } from '../dom';
 
-/** Plain words for the kinds of links: for one link, and for a list of them. */
+/** Plain words for the kinds of links. */
 const LINK_KINDS = new Map([
-  ['site', ['Website', 'Websites']],
-  ['docs', ['Documentation', 'Documentation']],
-  ['github', ['Source code', 'Source code']],
-  ['download', ['Download', 'Downloads']],
-  ['paper', ['Scientific article', 'Scientific articles']],
-  ['video', ['Video', 'Videos']],
-  ['community', ['Community', 'Communities']],
-  ['social', ['Social network', 'Social networks']],
-] as const);
-
-type LinkKind = Parameters<typeof LINK_KINDS.get>[0];
-
-export const LINK_GROUPS = [...[...LINK_KINDS.values()].map(([, list]) => list), 'Other links'];
+  ['site', 'Website'],
+  ['docs', 'Documentation'],
+  ['github', 'Source code'],
+  ['download', 'Download'],
+  ['paper', 'Scientific article'],
+  ['video', 'Video'],
+  ['community', 'Community'],
+  ['social', 'Social network'],
+]);
 
 /** Null for a kind we do not know. */
 export function linkKind(link: Link): string | null {
-  return LINK_KINDS.get(link.kind as LinkKind)?.[0] ?? null;
-}
-
-export function linkGroup(link: Link): string {
-  return LINK_KINDS.get(link.kind as LinkKind)?.[1] ?? 'Other links';
+  return LINK_KINDS.get(link.kind ?? '') ?? null;
 }
 
 /** A link from the data. Without a safe address it stays plain text. */

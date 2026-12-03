@@ -35,7 +35,7 @@ The site is now in `dist`. Other commands:
 
 - On the first screen, what the company does is written in white over its huge name. Below is whether each project can be used today.
 - A ring made of layers takes the place of the first "o" in the name. It stands for training a model one layer at a time. A name without an "o" ends with the ring.
-- The links of all projects are also listed together, sorted by what they lead to.
+- The footer lists the links of every project under its name.
 - Every project has its own drawing of waves, made by the code from its id. The more finished the project, the more waves, with any data.
 - Cards form a grid without gaps for any number of projects. Featured projects take two columns.
 - Cards show the summary, not the tagline, because taglines are often slogans or jargon.

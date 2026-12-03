@@ -291,20 +291,20 @@ h1[tabindex]:focus {
 }
 .footer-columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 2.25rem 2rem;
 }
 .footer-columns h2 {
   padding-block-end: 0.5rem;
   color: #ff8a4d;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   letter-spacing: -0.02em;
 }
 .footer-columns li > * {
   display: inline-block;
   max-width: 100%;
   padding-block: 0.3125rem;
-  font-size: 1.125rem;
+  font-size: 1rem;
 }
 .page-footer .wordmark {
   --max-size: max(6rem, (100svh - 22rem) / (0.36 + 0.92 * var(--lines)));
