@@ -35,7 +35,7 @@ export function projectArt(project: Project): HTMLElement {
 
 function ripples(seed: string, count: number): SVGSVGElement {
   // A few rings are wide, so that they still fill the space.
-  const ringWidth = Math.max(11, 75 / count);
+  const ringWidth = Math.max(12.8, 75 / count);
   // The middle of a finished project is the brightest.
   const brightness = 0.55 + (0.45 * count) / RINGS.released;
   const random = randomNumbers(seed);
@@ -58,8 +58,8 @@ function ripples(seed: string, count: number): SVGSVGElement {
     });
     return { d: smoothLoop(points), style: `--depth: ${(((count - ring) / count) * brightness).toFixed(2)}` };
   });
-  // From red to amber, so that neighbours differ but stay in one family.
-  const style = `--hue: ${Math.round(28 + random() * 50)}`;
+  // All close to the orange of the first screen.
+  const style = `--hue: ${Math.round(34 + random() * 16)}`;
   return svg('-100 -100 200 200', { class: 'ripples', preserveAspectRatio: 'xMidYMid slice', style }, ...rings.reverse());
 }
 

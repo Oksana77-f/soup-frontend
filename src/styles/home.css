@@ -36,7 +36,7 @@
   content: '';
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(transparent, rgb(190 44 0 / 0.5) 40%, rgb(176 38 0 / 0.92) 80%);
+  background: linear-gradient(transparent, rgb(190 44 0 / 0.62) 24%, rgb(176 38 0 / 0.92) 80%);
 }
 .hero-stage .wordmark {
   --max-size: max(6rem, (min(100svh, 62rem) - 13rem) / (0.36 + 0.92 * var(--lines)));
@@ -211,6 +211,22 @@
 }
 .card-featured .card-summary {
   font-size: 1.125rem;
+}
+.card-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1rem 1.5rem;
+  padding-block: 0.5rem;
+}
+.card-features b {
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.card-features span {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
 }
 .card-audience,
 .card-note {

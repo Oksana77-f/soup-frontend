@@ -30,12 +30,12 @@
 :root {
   color-scheme: light dark;
 
-  --page: light-dark(#eeeef0, #0e0a0b);
+  --page: light-dark(#f3efed, #0e0a0b);
   --tile: light-dark(#ffffff, #1b1415);
-  --ink: light-dark(#111113, #fff6ef);
-  --ink-soft: light-dark(#56565e, #c0aea8);
-  --line: light-dark(#dcdce0, #3b2d2d);
-  --accent: light-dark(#c0512d, #ff6a2e);
+  --ink: light-dark(#1c0905, #fff6ef);
+  --ink-soft: light-dark(#65524b, #c0aea8);
+  --line: light-dark(#e5dbd6, #3b2d2d);
+  --accent: light-dark(#c52c02, #ff6a2e);
   --on-accent: light-dark(#ffffff, #1b0a05);
 
   --edge: clamp(0.75rem, 2vw, 1.5rem);
@@ -100,8 +100,8 @@ ul {
 h1,
 h2,
 h3 {
-  font-weight: 500;
-  letter-spacing: -0.035em;
+  font-weight: 650;
+  letter-spacing: -0.04em;
   line-height: 1.08;
   text-wrap: balance;
 }
@@ -155,18 +155,18 @@ h1[tabindex]:focus {
   text-decoration: none;
 }
 .button:hover {
-  background: light-dark(#a8431f, #ff8a58);
+  background: light-dark(#a32300, #ff8a58);
 }
 
 /* The status: a circle that is as full as the project is finished. */
 [data-status] {
-  --status: light-dark(#6a6a73, #a8938c);
+  --status: light-dark(#7d6a63, #a8938c);
 }
 [data-status='released'] {
-  --status: light-dark(#12803c, #ff6a2e);
+  --status: light-dark(#d93a08, #ff6a2e);
 }
 [data-status='beta'] {
-  --status: light-dark(#a35a00, #ff6a2e);
+  --status: light-dark(#d93a08, #ff6a2e);
 }
 .status {
   display: flex;
@@ -252,7 +252,7 @@ h1[tabindex]:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  margin-inline-start: -0.875rem;
+  margin-inline: calc(min(var(--link-padding), var(--edge)) * -1);
 }
 .page-header nav > * {
   padding: 0.625rem var(--link-padding);
@@ -327,7 +327,6 @@ h1[tabindex]:focus {
   }
   .page-header nav {
     gap: 0;
-    margin-inline: -0.5rem 0;
   }
   .page-header nav > * {
     font-size: 0.9375rem;

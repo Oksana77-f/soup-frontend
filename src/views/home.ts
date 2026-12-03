@@ -14,6 +14,7 @@ const MAX_NAMES_IN_OVERVIEW = 6;
 /** A longer opening paragraph moves below the first screen. */
 const MAX_INTRO_LENGTH = 320;
 const MAX_NUMBERS_ON_CARD = 3;
+const MAX_FEATURES_ON_CARD = 3;
 
 export function homeView({ company, projects }: Site): HTMLElement {
   const paragraphs = splitParagraphs(company.about);
@@ -108,12 +109,24 @@ function card(project: Project): HTMLElement {
         h('h3', {}, h('a', { href: projectHref(project.id), dir: 'auto' }, project.name)),
         // The summary is written for everyone. Taglines can be slogans or jargon.
         dataText('p', project.summary ?? project.tagline, 'card-summary'),
-        highlightList(project.highlights.slice(0, MAX_NUMBERS_ON_CARD)),
+        highlightList(project.highlights.slice(0, MAX_NUMBERS_ON_CARD)) ?? cardFeatures(project),
         project.audience &&
           h('p', { class: 'card-audience' }, h('b', {}, 'Who it is for'), dataText('span', project.audience)),
         dataText('p', project.statusNote, 'card-note'),
       ),
     ),
+  );
+}
+
+/** Fills the large card of a project that has no numbers to show. */
+function cardFeatures({ featured, features }: Project): HTMLElement | null {
+  if (!featured || features.length === 0) return null;
+  return h(
+    'ul',
+    { class: 'card-features' },
+    ...features
+      .slice(0, MAX_FEATURES_ON_CARD)
+      .map((feature) => h('li', {}, dataText('b', feature.title), dataText('span', feature.text))),
   );
 }
 
