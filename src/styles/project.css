@@ -4,6 +4,8 @@
   gap: var(--gap);
 }
 .project-header {
+  container-type: inline-size;
+  isolation: isolate;
   display: grid;
   gap: 1.25rem;
   align-content: start;
@@ -32,6 +34,30 @@
 }
 .project-header h1[data-size='long'] {
   font-size: clamp(1.625rem, 3vw, 2.5rem);
+}
+.project-header h1[data-copy] {
+  position: relative;
+  /* Fits on one line. */
+  font-size: min(7.5rem, 21cqi, 165cqi / var(--length));
+  font-weight: 800;
+  margin-block: 0.14em 0.2em;
+  color: light-dark(#d93a08, #ff6a24);
+}
+.project-header h1[data-copy]::before,
+.project-header h1[data-copy]::after {
+  content: attr(data-copy);
+  content: attr(data-copy) / '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.project-header h1::before {
+  color: light-dark(#ffd3bd, #5e1c09);
+  translate: 0.06em -0.2em;
+}
+.project-header h1::after {
+  color: light-dark(#ffe6da, #3b1007);
+  translate: 0.06em 0.2em;
 }
 .project-tagline {
   max-width: 45ch;

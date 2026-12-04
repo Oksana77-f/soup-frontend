@@ -6,6 +6,8 @@ import { statusBadge, statusText } from '../status';
 import { imageSource } from '../url';
 import { dataLink, highlightList, linkKind } from './parts';
 
+const MAX_LENGTH_WITH_COPIES = 16;
+
 export function projectView(project: Project): HTMLElement {
   const mainLink = project.links.find((link) => link.href);
   return h(
@@ -16,7 +18,7 @@ export function projectView(project: Project): HTMLElement {
       { class: 'project-header' },
       h('a', { class: 'back', href: `#/${cardSection(project.id)}` }, '← All projects'),
       statusBadge(project.status),
-      h('h1', { tabindex: '-1', dir: 'auto', 'data-size': headingSize(project.name) }, project.name),
+      projectName(project.name),
       dataText('p', project.tagline, 'project-tagline'),
       dataText('p', project.summary, 'project-summary'),
       mainLink ? dataLink(mainLink, 'button') : null,
@@ -32,6 +34,12 @@ export function projectView(project: Project): HTMLElement {
       section('In more detail', dataParagraphs(project.description)),
     ),
   );
+}
+
+/** A short name has two copies behind it, like the company name on the home page. */
+function projectName(name: string): HTMLElement {
+  const copies = name.length <= MAX_LENGTH_WITH_COPIES && { 'data-copy': name, style: `--length: ${name.length}` };
+  return h('h1', { tabindex: '-1', dir: 'auto', 'data-size': headingSize(name), ...copies }, name);
 }
 
 export function missingProjectView(): HTMLElement {
