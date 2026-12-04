@@ -69,7 +69,7 @@ function install(command: string | null): HTMLElement | null {
       getSelection()?.selectAllChildren(code); // Ready for Ctrl+C.
     }
   });
-  return h('section', { class: 'install' }, h('h2', {}, 'Install'), code, button);
+  return section('Install', [h('div', { class: 'install' }, code, button)]);
 }
 
 function features(project: Project): HTMLElement | null {
