@@ -32,9 +32,9 @@ export function pageFooter({ company, projects }: Site): HTMLElement {
     { class: 'page-footer', id: '/contact' },
     h(
       'div',
-      { class: 'footer-company' },
+      // The logo alone is only a picture. The real name is in the header.
+      { class: 'footer-company', 'aria-hidden': company.tagline ? undefined : 'true' },
       wordmark(company.name),
-      h('span', { class: 'visually-hidden' }, company.name),
       dataText('p', company.tagline),
     ),
     h('div', { class: 'footer-projects' }, ...projectColumns(projects)),
