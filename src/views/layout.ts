@@ -10,6 +10,7 @@ import { dataLink } from './parts';
 const MAX_PROJECTS_IN_FOOTER = 6;
 
 export function pageHeader(company: Company, isHome: boolean): HTMLElement {
+  const github = company.links.find((link) => link.kind === 'github' && link.href);
   const name = h('a', { class: 'company-name', href: '#/top', dir: 'auto' }, company.name);
   return h(
     'header',
@@ -19,7 +20,9 @@ export function pageHeader(company: Company, isHome: boolean): HTMLElement {
       'nav',
       { 'aria-label': 'Main' },
       h('a', { href: '#/projects' }, 'Projects'),
+      company.about && h('a', { class: 'wide-only', href: '#/about' }, 'About'),
       h('a', { href: '#/contact' }, 'Contact'),
+      github?.href && h('a', { class: 'wide-only', href: github.href, rel: 'noopener' }, 'GitHub'),
       themeSwitch(),
     ),
   );

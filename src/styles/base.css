@@ -359,6 +359,12 @@ h1[tabindex]:focus {
   padding: 4rem 0;
 }
 
+/* On a small screen these links are only further down the page. */
+@media (max-width: 44rem) {
+  .wide-only {
+    display: none;
+  }
+}
 /* Name and links on one line of a phone. */
 @media (max-width: 30rem) {
   :root {

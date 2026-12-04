@@ -20,7 +20,7 @@ export function homeView({ company, projects }: Site): HTMLElement {
   const hasIntro = (paragraphs[0]?.length ?? Infinity) <= MAX_INTRO_LENGTH;
   const cards = h('div', { class: 'cards' }, ...projectCards(projects));
 
-  return h(
+  const home = h(
     'main',
     { class: 'home' },
     hero(company, hasIntro ? paragraphs[0]! : null, projects),
@@ -33,6 +33,9 @@ export function homeView({ company, projects }: Site): HTMLElement {
     ),
     about(hasIntro ? paragraphs.slice(1) : paragraphs),
   );
+  // A short text about the company is only on the first screen.
+  (home.querySelector('.about') ?? home.querySelector('.hero-intro'))?.setAttribute('id', '/about');
+  return home;
 }
 
 function hero(company: Company, intro: string | null, projects: Project[]): HTMLElement {
