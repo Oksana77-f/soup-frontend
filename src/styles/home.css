@@ -263,6 +263,7 @@
 
 .about {
   position: relative;
+  z-index: 0;
   display: grid;
   gap: 1rem 2rem;
   align-content: center;
@@ -301,35 +302,30 @@
     padding-block: 0;
   }
   .about div {
-    max-width: min(60ch, 100% - 18rem);
+    max-width: min(60ch, 100% - 16rem);
   }
-  /* A ram's horn, the best known motif of Kazakh ornament. It lies on the
-     copies of the name and behind the name itself. */
-  .hero-stage .wordmark-name::before,
-  .hero-stage .wordmark-name::after {
-    z-index: -2;
-  }
+  /* Rams' horns, the best known motif of Kazakh ornament. They lie on the copies
+     of the name and behind the name itself. */
   .hero-stage::before {
     content: '';
     position: absolute;
-    z-index: -1;
-    inset-block-start: calc(var(--above) + 4rem);
-    inset-inline-end: -7%;
-    width: 72%;
+    inset-block-start: -11vw;
+    inset-inline-end: -23%;
+    width: 80%;
     aspect-ratio: 1;
-    background: rgb(255 226 200 / 0.6);
+    background: rgb(255 210 174 / 0.4);
     mask: url('../ornament/star.svg') center / contain no-repeat;
   }
-  /* The same horn comes from the edge of the window. */
+  /* The same ornament comes from the edge of the window. */
   .about::after {
     content: '';
     position: absolute;
-    inset-block-start: calc(50% - 10.5rem);
+    z-index: -1;
+    inset-block: 0;
     inset-inline-end: 0;
-    width: 17.5rem;
-    height: 21rem;
-    background: light-dark(rgb(217 58 8 / 0.6), rgb(255 106 36 / 0.6));
-    mask: url('../ornament/horns.svg') right / contain no-repeat;
+    width: 15.625rem;
+    background: rgb(255 106 36 / 0.5);
+    mask: url('../ornament/star.svg') 0 50% / 35rem no-repeat;
   }
 }
 @media (min-width: 70rem) {
