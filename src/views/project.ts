@@ -1,4 +1,4 @@
-import { projectArt } from '../art';
+import { ornamentArt } from '../art';
 import type { Link, Project } from '../data';
 import { dataParagraphs, dataText, h, headingSize } from '../dom';
 import { cardSection, projectHref } from '../router';
@@ -23,7 +23,7 @@ export function projectView(project: Project): HTMLElement {
       dataText('p', project.summary, 'project-summary'),
       mainLink ? dataLink(mainLink, 'button') : null,
     ),
-    projectArt(project),
+    ornamentArt(project),
     h(
       'div',
       { class: 'project-content' },

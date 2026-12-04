@@ -13,11 +13,17 @@ const RINGS: Record<StatusKey, number> = { released: 13, beta: 8, in_development
  * so projects without a picture can still be told apart.
  */
 export function projectArt(project: Project): HTMLElement {
-  const art = h(
-    'div',
-    { class: 'art', 'data-status': statusKey(project.status) },
-    ripples(project.id, RINGS[statusKey(project.status)]),
-  );
+  return withPicture(project, ripples(project.id, RINGS[statusKey(project.status)]));
+}
+
+/** The ornament of the home page, for the page of a project. */
+export function ornamentArt(project: Project): HTMLElement {
+  return withPicture(project, svg('0 0 1 1', { class: 'ornament' }));
+}
+
+/** Puts the picture of the project, if there is one, on the drawing. */
+function withPicture(project: Project, drawing: SVGSVGElement): HTMLElement {
+  const art = h('div', { class: 'art', 'data-status': statusKey(project.status) }, drawing);
   const source = imageSource(project.image);
   if (source?.type !== 'local') return art;
 
