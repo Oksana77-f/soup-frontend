@@ -41,7 +41,7 @@
 .hero-stage .wordmark {
   --copy-above: #fb9552;
   --copy-below: #d93d0a;
-  --max-size: max(6rem, (min(100svh, 62rem) - 13rem) / (0.36 + 0.92 * var(--lines)));
+  --max-size: max(6rem, (min(100svh, 72rem) - 13rem) / (0.36 + 0.92 * var(--lines)));
   color: light-dark(#c52c02, #1c0905);
 }
 .page-header:has(+ .home) {
@@ -209,7 +209,7 @@
   font-size: 1.625rem;
 }
 .card .highlights span {
-  font-size: 0.9375rem;
+  font-size: max(0.9375rem, 14px);
   line-height: 1.35;
 }
 .card-featured .card-summary {
@@ -229,7 +229,7 @@
 }
 .card-features span {
   color: var(--ink-soft);
-  font-size: 0.9375rem;
+  font-size: max(0.9375rem, 14px);
 }
 .card-audience,
 .card-note {
@@ -293,7 +293,7 @@
 }
 @media (min-width: 60rem) {
   .hero {
-    min-height: calc(min(100svh, 62rem) - 4.5rem);
+    min-height: calc(min(100svh, 72rem) - 4.5rem);
   }
   .about {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);

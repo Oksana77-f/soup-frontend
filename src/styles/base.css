@@ -50,6 +50,12 @@
   color: var(--ink);
   scroll-padding-block-start: 1rem;
 }
+/* All sizes are in rem, so this makes the whole site a little smaller on computers. */
+@media (min-width: 60rem) {
+  :root {
+    font-size: 90%;
+  }
+}
 [data-theme='light'] {
   color-scheme: light;
 }
@@ -171,7 +177,7 @@ h1[tabindex]:focus {
 .status {
   display: flex;
   gap: 0.5rem;
-  font-size: 0.9375rem;
+  font-size: max(0.9375rem, 14px);
   font-weight: 500;
 }
 .status span {
@@ -377,7 +383,7 @@ h1[tabindex]:focus {
     gap: 0;
   }
   .page-header nav > * {
-    font-size: 0.9375rem;
+    font-size: max(0.9375rem, 14px);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
