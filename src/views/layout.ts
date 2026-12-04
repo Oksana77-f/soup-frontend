@@ -1,9 +1,9 @@
 import type { Company, Project, Site } from '../data';
-import { h } from '../dom';
+import { dataText, h } from '../dom';
 import { projectHref } from '../router';
 import { themeSwitch } from '../theme';
 import { safeHref } from '../url';
-import { followPointer, wordmark } from '../wordmark';
+import { wordmark } from '../wordmark';
 import { dataLink } from './parts';
 
 /** With more projects the footer links to the whole list instead. */
@@ -25,28 +25,32 @@ export function pageHeader(company: Company, isHome: boolean): HTMLElement {
   );
 }
 
-/** The first screen turned inside out: an orange name on a dark page. */
 export function pageFooter({ company, projects }: Site): HTMLElement {
   const email = company.email && { kind: null, label: company.email, href: safeHref(`mailto:${company.email}`) };
-  const footer = h(
+  return h(
     'footer',
     { class: 'page-footer', id: '/contact' },
     h(
       'div',
-      { class: 'footer-links' },
-      ...projectRows(projects),
-      row('Contact', [email, ...company.links].map((link) => (link ? dataLink(link) : null))),
+      { class: 'footer-company' },
+      wordmark(company.name),
+      h('span', { class: 'visually-hidden' }, company.name),
+      dataText('p', company.tagline),
     ),
-    wordmark(company.name),
+    h('div', { class: 'footer-projects' }, ...projectColumns(projects)),
+    h(
+      'div',
+      { class: 'footer-contact' },
+      email ? dataLink(email) : null,
+      linkList(company.links.map((link) => dataLink(link))),
+    ),
   );
-  followPointer(footer);
-  return footer;
 }
 
 /** The links of every project under its name. */
-function projectRows(projects: Project[]): (HTMLElement | null)[] {
+function projectColumns(projects: Project[]): HTMLElement[] {
   if (projects.length > MAX_PROJECTS_IN_FOOTER) {
-    return [row('Projects', [h('a', { href: '#/projects' }, `All ${projects.length} projects`)])];
+    return [h('a', { href: '#/projects' }, `All ${projects.length} projects`)];
   }
   return projects.map((project) =>
     h(
@@ -58,12 +62,6 @@ function projectRows(projects: Project[]): (HTMLElement | null)[] {
   );
 }
 
-function row(title: string, links: (HTMLElement | null)[]): HTMLElement | null {
-  const list = linkList(links);
-  return list && h('section', {}, h('h2', {}, title), list);
-}
-
 function linkList(links: (HTMLElement | null)[]): HTMLElement | null {
-  const present = links.filter((link) => link !== null);
-  return present.length > 0 ? h('ul', {}, ...present.map((link) => h('li', {}, link))) : null;
+  return links.length > 0 ? h('ul', {}, ...links.map((link) => h('li', {}, link))) : null;
 }
