@@ -24,14 +24,15 @@ export function projectView(project: Project): HTMLElement {
       mainLink ? dataLink(mainLink, 'button') : null,
     ),
     projectArt(project),
-    h('aside', { 'aria-label': 'Facts and links' }, facts(project), links(project.links)),
     h(
       'div',
       { class: 'project-content' },
+      facts(project),
       highlightList(project.highlights),
       install(project.install),
       features(project),
       section('In more detail', dataParagraphs(project.description)),
+      links(project.links),
     ),
   );
 }
@@ -113,7 +114,7 @@ function remoteImage(image: string | null): HTMLElement | null {
 
 function links(items: Link[]): HTMLElement | null {
   if (items.length === 0) return null;
-  return h(
+  const list = h(
     'ul',
     { class: 'project-links' },
     ...items.map((link) => {
@@ -121,8 +122,9 @@ function links(items: Link[]): HTMLElement | null {
       return h('li', {}, dataLink(link), kind && kind !== link.label && h('span', {}, kind));
     }),
   );
+  return section('Links', [list]);
 }
 
 function section(title: string, content: HTMLElement[]): HTMLElement | null {
-  return content.length > 0 ? h('section', {}, h('h2', {}, title), ...content) : null;
+  return content.length > 0 ? h('section', { class: 'block' }, h('h2', {}, title), h('div', {}, ...content)) : null;
 }

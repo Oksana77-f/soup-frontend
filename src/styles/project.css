@@ -87,19 +87,22 @@
   border-radius: var(--radius);
   background: var(--tile);
 }
-/* Ends where the facts next to it end. */
-.project-content > :last-child {
-  flex-grow: 1;
+/* The title on the left, the content on the right. Blocks are as tall as their
+   content, so no project leaves an empty space. */
+.block {
+  display: grid;
+  gap: 1.25rem 2rem;
+}
+.block > div {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
 }
 .project-content h2 {
-  margin-block-end: 1.5rem;
   font-size: 1.75rem;
 }
-.project-content section > p {
+.block > div > p {
   max-width: 65ch;
-}
-.project-content section > p + p {
-  margin-block-start: 1rem;
 }
 
 .highlights {
@@ -128,9 +131,6 @@
   background: var(--tile);
   color: var(--ink);
 }
-.install h2 {
-  margin: 0;
-}
 .install code {
   flex: 1;
   min-width: min(100%, 14rem);
@@ -152,25 +152,18 @@
   color: var(--ink-soft);
 }
 
-.project aside {
-  display: grid;
-  gap: 1.5rem;
-  align-content: start;
-  min-width: 0;
-  padding: var(--pad);
-  border-radius: var(--radius);
-  background: var(--tile);
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
 }
 .facts > div {
-  padding-block: 0.875rem;
-  border-block-end: 1px solid var(--line);
+  flex: 1 1 8rem;
+  min-width: 0;
 }
-.facts > div:first-child {
-  padding-block-start: 0;
-}
-.facts:last-child > div:last-child {
-  padding-block-end: 0;
-  border: 0;
+/* Who it is for: the longest text. */
+.facts > div:nth-child(2) {
+  flex: 2 1 12rem;
 }
 .facts dt {
   color: var(--ink-soft);
@@ -190,7 +183,8 @@
 }
 .project-links {
   display: grid;
-  gap: 0.875rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 1.25rem 2rem;
 }
 .project-links a {
   font-weight: 500;
@@ -207,13 +201,10 @@
   .project-header {
     grid-column: span 2;
   }
-  .project aside {
-    grid-column: 3;
-  }
-  .project aside:has(+ :empty) {
+  .project-content {
     grid-column: 1 / -1;
   }
-  .project-content {
-    grid-area: 2 / 1 / auto / span 2;
+  .block {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   }
 }
