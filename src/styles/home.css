@@ -262,12 +262,18 @@
 }
 
 .about {
+  position: relative;
   display: grid;
   gap: 1rem 2rem;
+  align-content: center;
   padding-block: clamp(2.5rem, 6vw, 5rem) 0;
+  padding-inline: max(var(--edge), (100% - 91rem) / 2);
 }
 .about h2 {
   font-size: clamp(2rem, 4vw, 3.25rem);
+}
+.home > .about {
+  grid-column: 1 / -1;
 }
 .about div {
   display: grid;
@@ -290,6 +296,40 @@
   }
   .about {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    min-height: 21rem;
+    margin-block: 3rem -2rem;
+    padding-block: 0;
+  }
+  .about div {
+    max-width: min(60ch, 100% - 18rem);
+  }
+  /* A ram's horn, the best known motif of Kazakh ornament. It lies on the
+     copies of the name and behind the name itself. */
+  .hero-stage .wordmark-name::before,
+  .hero-stage .wordmark-name::after {
+    z-index: -2;
+  }
+  .hero-stage::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block-start: calc(var(--above) + 4rem);
+    inset-inline-end: -7%;
+    width: 72%;
+    aspect-ratio: 1;
+    background: rgb(255 226 200 / 0.6);
+    mask: url('../ornament/star.svg') center / contain no-repeat;
+  }
+  /* The same horn comes from the edge of the window. */
+  .about::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(50% - 10.5rem);
+    inset-inline-end: 0;
+    width: 17.5rem;
+    height: 21rem;
+    background: light-dark(rgb(217 58 8 / 0.6), rgb(255 106 36 / 0.6));
+    mask: url('../ornament/horns.svg') right / contain no-repeat;
   }
 }
 @media (min-width: 70rem) {

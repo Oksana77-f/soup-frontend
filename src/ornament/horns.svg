@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -60 100 120">
+<defs>
+<path id="h" d="M0 120L0.0 0.0L0.6 -3.8L1.8 -7.5L3.5 -10.9L5.6 -14.0L8.1 -16.7L10.9 -19.0L14.0 -20.8L17.3 -22.2L20.7 -23.0L24.1 -23.3L27.5 -23.2L30.7 -22.5L33.8 -21.4L36.7 -19.9L39.3 -18.0L41.5 -15.8L43.3 -13.3L44.8 -10.6L45.8 -7.8L46.4 -4.9L46.6 -2.1L46.3 0.8L45.6 3.5L44.6 6.0L43.3 8.3L41.6 10.4L39.7 12.1L37.6 13.6L35.4 14.7L33.0 15.4L30.7 15.8L28.3 15.8L26.1 15.4L23.9 14.8L21.9 13.9L20.2 12.7L18.6 11.3L17.3 9.7L16.3 8.0L15.6 6.2L15.1 4.4L14.9 2.6L15.0 0.8L15.4 -0.9L16.0 -2.5L16.8 -3.9L17.8 -5.2L18.9 -6.3L20.1 -7.1L21.4 -7.7L22.8 -8.2L24.1 -8.4L25.4 -8.3L26.6 -8.1L27.8 -7.8L28.8 -7.2L29.7 -6.6L30.4 -5.8L31.0 -5.0L31.4 -4.1L31.7 -3.2L31.8 -2.4L31.8 -1.5"/>
+<g id="p"><use href="#h"/><use href="#h" transform="scale(-1 1)"/></g>
+<g id="s" fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="#p" transform="rotate(-90)"/></g>
+<mask id="m" maskUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400"><use href="#s" stroke="#fff" stroke-width="9"/><use href="#s" stroke="#000" stroke-width="8.28"/><use href="#s" stroke="#fff" stroke-width="0.72"/></mask>
+</defs>
+<path d="M-200-200h400v400h-400z" fill="#fff" mask="url(#m)"/>
+</svg>
