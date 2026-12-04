@@ -11,6 +11,11 @@ export function projectHref(id: string): string {
   return `#/projects/${encodeURIComponent(id)}`;
 }
 
+/** The place of a project in the list on the home page. */
+export function cardSection(id: string): string {
+  return `card-${id}`;
+}
+
 function decode(value: string): string {
   try {
     return decodeURIComponent(value);

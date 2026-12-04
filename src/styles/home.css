@@ -150,6 +150,7 @@
 }
 .card {
   position: relative;
+  scroll-margin-block-start: 4rem;
   container-type: inline-size;
   display: grid;
   border-radius: var(--radius);

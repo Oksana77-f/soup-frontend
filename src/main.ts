@@ -5,7 +5,7 @@ import './styles/wordmark.css';
 import { loadSite, type Site } from './data';
 import { h } from './dom';
 import { sortProjects } from './order';
-import { parseRoute } from './router';
+import { cardSection, parseRoute } from './router';
 import { STATUS_KEYS } from './status';
 import { homeView } from './views/home';
 import { pageFooter, pageHeader } from './views/layout';
@@ -38,8 +38,8 @@ function start(site: Site): void {
   };
 
   const showHome = (section: string | null): void => {
-    const isStatus = STATUS_KEYS.some((key) => key === section);
-    const isFilteredOut = isStatus && !home?.querySelector(`[id="/${section}"]`);
+    const isInList = STATUS_KEYS.some((key) => key === section) || section?.startsWith(cardSection(''));
+    const isFilteredOut = isInList && !home?.querySelector(`[id="/${section}"]`);
     if (!home || isFilteredOut) home = homeView(site); // Starts again without filters.
     document.title = site.company.name;
     if (home.isConnected) return;
@@ -71,7 +71,7 @@ function start(site: Site): void {
 /** After reading a project, shows the visitor where they were in the list. */
 function markCard(projectId: string | null): void {
   if (projectId === null) return;
-  const card = document.getElementById(`card-${projectId}`);
+  const card = document.getElementById(`/${cardSection(projectId)}`);
   // The browser clears the focus right after popstate, so this waits for it.
   setTimeout(() => card?.querySelector('a')?.focus({ preventScroll: true }));
   card?.classList.add('card-returned');

@@ -11,6 +11,17 @@
   border-radius: var(--radius);
   background: var(--tile);
 }
+.back {
+  justify-self: start;
+  margin: -0.5rem 0 0.5rem -1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 1.5rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.back:hover {
+  background: var(--page);
+}
 .project-header h1 {
   font-size: clamp(2.75rem, 7vw, 6rem);
   letter-spacing: -0.05em;
@@ -39,9 +50,9 @@
 }
 
 .project-content {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--gap);
-  align-content: start;
   min-width: 0;
 }
 .project-content > * {
@@ -49,6 +60,10 @@
   padding: var(--pad);
   border-radius: var(--radius);
   background: var(--tile);
+}
+/* Ends where the facts next to it end. */
+.project-content > :last-child {
+  flex-grow: 1;
 }
 .project-content h2 {
   margin-block-end: 1.5rem;
@@ -139,6 +154,10 @@
   flex-wrap: wrap;
   gap: 0.125rem 1rem;
   font-weight: 500;
+}
+/* The answer and the note about it. */
+.facts > div:first-child dd > * {
+  flex-basis: 100%;
 }
 .facts dd > * {
   min-width: 0;

@@ -1,7 +1,7 @@
 import { projectArt } from '../art';
 import type { Link, Project } from '../data';
 import { dataParagraphs, dataText, h, headingSize } from '../dom';
-import { projectHref } from '../router';
+import { cardSection, projectHref } from '../router';
 import { statusBadge, statusText } from '../status';
 import { imageSource } from '../url';
 import { dataLink, highlightList, linkKind } from './parts';
@@ -14,6 +14,7 @@ export function projectView(project: Project): HTMLElement {
     h(
       'header',
       { class: 'project-header' },
+      h('a', { class: 'back', href: `#/${cardSection(project.id)}` }, '← All projects'),
       statusBadge(project.status),
       h('h1', { tabindex: '-1', dir: 'auto', 'data-size': headingSize(project.name) }, project.name),
       dataText('p', project.tagline, 'project-tagline'),

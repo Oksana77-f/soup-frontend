@@ -1,7 +1,7 @@
 import { projectArt } from '../art';
 import type { Company, Project, Site } from '../data';
 import { dataText, h, headingSize, splitParagraphs } from '../dom';
-import { projectHref } from '../router';
+import { cardSection, projectHref } from '../router';
 import { STATUSES, STATUS_KEYS, statusBadge, statusDot, statusKey, statusText, type StatusKey } from '../status';
 import { followPointer, wordmark } from '../wordmark';
 import { filterBar } from './filters';
@@ -98,7 +98,7 @@ function projectCards(projects: Project[]): HTMLElement[] {
 function card(project: Project): HTMLElement {
   return h(
     'article',
-    { class: project.featured ? 'card card-featured' : 'card', id: `card-${project.id}` },
+    { class: project.featured ? 'card card-featured' : 'card', id: `/${cardSection(project.id)}` },
     h(
       'div',
       { class: 'card-layout' },
