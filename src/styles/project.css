@@ -3,13 +3,34 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
 }
+/* The colours of the first screen, as wide as the window. A border image paints
+   outside of its box without making the page wider. */
+.page-header:has(+ .project) {
+  border-image: conic-gradient(#d63c08 0 0) fill 0 / 0 / 0 100vw var(--gap);
+  color: #fff;
+}
+.page-header:has(+ .project) nav > :hover,
+.back:hover {
+  background: rgb(255 255 255 / 0.18);
+}
 .project-header {
   display: grid;
   gap: 1.25rem;
   align-content: start;
-  padding: var(--pad);
-  border-radius: var(--radius);
-  background: var(--tile);
+  margin-block-end: 0.75rem;
+  padding-block: 1.5rem 3rem;
+  border-image: linear-gradient(#d63c08, #a82300) fill 0 / 0 / 0 100vw;
+  color: #fff;
+}
+.project-header .status {
+  --status: #fff;
+}
+.project-header .button {
+  background: #fff;
+  color: #1c0905;
+}
+.project-header .button:hover {
+  background: #ffe3d3;
 }
 .back {
   justify-self: start;
@@ -18,9 +39,6 @@
   border-radius: 1.5rem;
   font-weight: 500;
   text-decoration: none;
-}
-.back:hover {
-  background: var(--page);
 }
 .project-header h1 {
   font-size: clamp(2.75rem, 7vw, 6rem);
@@ -189,5 +207,23 @@
   }
   .project-content {
     grid-area: 2 / 1 / auto / span 2;
+  }
+}
+@media (min-width: 60rem) {
+  /* The waves lie on the same background, and all of them are visible. */
+  .project > .art {
+    margin-block-end: 0.75rem;
+    background: none;
+  }
+  .project > .art .ripples {
+    inset-block: 50% auto;
+    height: auto;
+    aspect-ratio: 1;
+    overflow: visible;
+    translate: 0 -50%;
+    scale: 0.52;
+  }
+  .project > .art .ripples path {
+    fill: rgb(255 150 70 / 0.13);
   }
 }
