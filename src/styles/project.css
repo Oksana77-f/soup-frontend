@@ -112,7 +112,7 @@
 }
 .highlights b {
   display: block;
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-size: 2.25rem;
   font-weight: 650;
   letter-spacing: -0.05em;
   line-height: 1.1;
@@ -120,6 +120,22 @@
 .highlights span {
   display: block;
   color: var(--ink-soft);
+}
+
+/* Every number has its own tile. */
+.project-content > .highlights {
+  gap: var(--gap);
+  padding: 0;
+  background: none;
+}
+.project-content > .highlights li {
+  min-width: 0;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: var(--tile);
+}
+.project-content > .highlights b {
+  color: light-dark(#d93a08, #ff6a24);
 }
 
 .project-content > .install {
