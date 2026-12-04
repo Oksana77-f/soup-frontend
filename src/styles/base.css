@@ -194,15 +194,15 @@ h1[tabindex]:focus {
 }
 
 /* Light theme: transparent rings that get deeper to the middle.
-   Dark theme: the colours of the waves on the first screen, brighter to the middle. */
+   Dark theme: only the middle glows, the outer rings fade into the card. */
 .ripples {
   width: 100%;
   height: 100%;
 }
 .ripples path {
   fill: light-dark(
-    oklch(66% 0.24 var(--hue) / 0.15),
-    color-mix(in oklch, #ff5d10 calc(6% + 94% * var(--depth) * var(--depth)), #360105)
+    oklch(66% 0.2 var(--hue) / 0.09),
+    color-mix(in oklab, #ff5d10 calc(80% * var(--depth) * var(--depth) * var(--depth)), #1b1415)
   );
 }
 .art {
@@ -210,7 +210,7 @@ h1[tabindex]:focus {
   display: grid;
   place-items: center;
   overflow: clip;
-  background: light-dark(#fff3ee, #1d0709);
+  background: light-dark(#fff5f0, #1b1415);
 }
 .art:is([data-status='archived'], [data-status='other']) {
   filter: grayscale(0.85);

@@ -13,16 +13,16 @@ const RINGS: Record<StatusKey, number> = { released: 13, beta: 8, in_development
  * so projects without a picture can still be told apart.
  */
 export function projectArt(project: Project): HTMLElement {
-  return withPicture(project, ripples(project.id, RINGS[statusKey(project.status)]));
+  return withPicture(project, ripples(project.id, RINGS[statusKey(project.status)]), { logos: false });
 }
 
 /** The ornament of the home page, for the page of a project. */
 export function ornamentArt(project: Project): HTMLElement {
-  return withPicture(project, svg('0 0 1 1', { class: 'ornament' }));
+  return withPicture(project, svg('0 0 1 1', { class: 'ornament' }), { logos: true });
 }
 
 /** Puts the picture of the project, if there is one, on the drawing. */
-function withPicture(project: Project, drawing: SVGSVGElement): HTMLElement {
+function withPicture(project: Project, drawing: SVGSVGElement, { logos }: { logos: boolean }): HTMLElement {
   const art = h('div', { class: 'art', 'data-status': statusKey(project.status) }, drawing);
   const source = imageSource(project.image);
   if (source?.type !== 'local') return art;
@@ -31,6 +31,7 @@ function withPicture(project: Project, drawing: SVGSVGElement): HTMLElement {
   picture.addEventListener('load', () => {
     // Square pictures are logos and stay small. Screenshots fill the space.
     const isLogo = picture.naturalWidth < picture.naturalHeight * 1.25;
+    if (isLogo && !logos) return picture.remove();
     picture.className = isLogo ? 'art-logo' : 'art-screenshot';
     picture.hidden = false;
   });

@@ -21,7 +21,7 @@ export function projectView(project: Project): HTMLElement {
       projectName(project.name),
       dataText('p', project.tagline, 'project-tagline'),
       dataText('p', project.summary, 'project-summary'),
-      mainLink ? dataLink(mainLink, 'button') : null,
+      h('div', { class: 'actions' }, mainLink && dataLink(mainLink, 'button'), install(project.install)),
     ),
     ornamentArt(project),
     h(
@@ -29,10 +29,13 @@ export function projectView(project: Project): HTMLElement {
       { class: 'project-content' },
       facts(project),
       highlightList(project.highlights),
-      install(project.install),
       features(project),
-      section('In more detail', dataParagraphs(project.description)),
-      links(project.links),
+      h(
+        'div',
+        { class: 'side-by-side' },
+        section('In more detail', dataParagraphs(project.description)),
+        links(project.links),
+      ),
     ),
   );
 }
@@ -59,7 +62,7 @@ export function missingProjectView(): HTMLElement {
 function install(command: string | null): HTMLElement | null {
   if (command === null) return null;
   const code = h('code', {}, command);
-  const button = h('button', { class: 'button', type: 'button' }, 'Copy');
+  const button = h('button', { type: 'button' }, 'Copy');
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(command);
@@ -69,7 +72,7 @@ function install(command: string | null): HTMLElement | null {
       getSelection()?.selectAllChildren(code); // Ready for Ctrl+C.
     }
   });
-  return section('Install', [h('div', { class: 'install' }, code, button)]);
+  return h('div', { class: 'install' }, code, button);
 }
 
 function features(project: Project): HTMLElement | null {
