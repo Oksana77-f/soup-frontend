@@ -23,7 +23,8 @@
 /* The picture also lies behind the page header. */
 .hero > .hero-stage {
   grid-column: 1 / -1;
-  --above: 12rem;
+  /* Enough for a header with a long company name on two lines. */
+  --above: 20rem;
   position: absolute;
   z-index: -1;
   inset: calc(var(--above) * -1) 0 0;
@@ -254,6 +255,13 @@
 .card-audience,
 .card-note {
   color: var(--ink-soft);
+}
+.card-more {
+  color: var(--accent);
+  font-weight: 600;
+}
+.card:hover .card-more {
+  text-decoration: underline;
 }
 .card-audience b {
   display: block;

@@ -6,6 +6,8 @@ const ROUND_LETTER = /[oоο]/i;
 const MAX_LINE_LENGTH = 12;
 /** In em. The letters of a wider name would be too small for a picture. */
 const MAX_WIDTH = 14;
+/** A longer name would push the slogan off the first screen. */
+const MAX_LINES = 3;
 /** Room for the ring at the end of a name, in em. Its size is in wordmark.css. */
 const RING_DOT_SPACE = 0.52;
 
@@ -28,7 +30,7 @@ export function wordmark(name: string): HTMLElement {
   const fit = () => {
     const width = widthInEm(lines) + (hasRound ? 0 : RING_DOT_SPACE);
     box.style.setProperty('--width', String(width));
-    box.hidden = width > MAX_WIDTH;
+    box.hidden = width > MAX_WIDTH || lines.length > MAX_LINES;
   };
   fit();
   // Until the font is ready, the browser measures another one.

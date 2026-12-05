@@ -124,7 +124,7 @@ function links(items: Link[]): HTMLElement | null {
     { class: 'project-links' },
     ...items.map((link) => {
       const kind = linkKind(link);
-      return h('li', {}, dataLink(link), kind && kind !== link.label && h('span', {}, kind));
+      return h('li', {}, dataLink(link), link.href && kind && kind !== link.label && h('span', {}, kind));
     }),
   );
   return section('Links', [list]);

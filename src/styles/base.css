@@ -134,6 +134,14 @@ label {
 [hidden] {
   display: none !important;
 }
+/* Right-to-left text keeps its own reading order but lines up with the rest of the page. */
+:where([dir='auto']) {
+  text-align: left;
+}
+/* Focus moved here by Skip to content. A frame around the whole page would only confuse. */
+main:focus {
+  outline: none;
+}
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;

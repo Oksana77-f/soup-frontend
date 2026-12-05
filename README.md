@@ -44,7 +44,7 @@ The site is now in `dist`. `npm run package` also packs it into `dist.zip` with 
 - A picture on another server is shown as a link, so the page never contacts third parties.
 - There is no framework. The home page loads about 125 KB plus the data.
 
-**What I would change next.** Test the wording with more readers.
+**What I would change next.** Test the wording with more readers and show the date of the last update on every card.
 
 **AI tools.** Claude Code drew design options, rendered the 3D ring, and wrote the code, the checks and the first draft of this file. I chose the stack and the design, reviewed the result and answer for it.
 

@@ -109,6 +109,8 @@ function card(project: Project): HTMLElement {
         project.audience &&
           h('p', { class: 'card-audience' }, h('b', {}, 'Who it is for'), dataText('span', project.audience)),
         dataText('p', project.statusNote, 'card-note'),
+        // The whole card is a link. This says so on screens without a pointer.
+        h('p', { class: 'card-more', 'aria-hidden': 'true' }, 'Details →'),
       ),
     ),
   );
