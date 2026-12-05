@@ -1,6 +1,6 @@
 import { ornamentArt } from '../art';
 import type { Link, Project } from '../data';
-import { dataParagraphs, dataText, h, headingSize } from '../dom';
+import { dataParagraphs, dataText, group, h, headingSize } from '../dom';
 import { cardSection, projectHref } from '../router';
 import { statusBadge, statusText } from '../status';
 import { imageSource } from '../url';
@@ -21,7 +21,7 @@ export function projectView(project: Project): HTMLElement {
       projectName(project.name),
       dataText('p', project.tagline, 'project-tagline'),
       dataText('p', project.summary, 'project-summary'),
-      h('div', { class: 'actions' }, mainLink && dataLink(mainLink, 'button'), install(project.install)),
+      group('div', { class: 'actions' }, mainLink && dataLink(mainLink, 'button'), install(project.install)),
     ),
     ornamentArt(project),
     h(
@@ -30,7 +30,7 @@ export function projectView(project: Project): HTMLElement {
       facts(project),
       highlightList(project.highlights),
       features(project),
-      h(
+      group(
         'div',
         { class: 'side-by-side' },
         section('In more detail', dataParagraphs(project.description)),
@@ -62,7 +62,8 @@ export function missingProjectView(): HTMLElement {
 function install(command: string | null): HTMLElement | null {
   if (command === null) return null;
   const code = h('code', {}, command);
-  const button = h('button', { type: 'button' }, 'Copy');
+  // aria-live: a screen reader also says "Copied".
+  const button = h('button', { type: 'button', 'aria-live': 'polite' }, 'Copy');
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(command);
@@ -88,11 +89,12 @@ function facts(project: Project): HTMLElement {
   return h(
     'dl',
     { class: 'facts' },
-    ...fact('Can I use it today?', [
-      dataText('span', statusText(project.status, 'answer')),
-      dataText('span', project.statusNote),
-    ]),
-    ...fact('Who it is for', [dataText('span', project.audience)]),
+    ...fact(
+      'Can I use it today?',
+      [dataText('span', statusText(project.status, 'answer')), dataText('span', project.statusNote)],
+      'fact-status',
+    ),
+    ...fact('Who it is for', [dataText('span', project.audience)], 'fact-audience'),
     ...fact('Part of', related(project.parent ? [project.parent] : [])),
     ...fact('Includes', related(project.children)),
     ...fact('Category', [dataText('span', project.category)]),
@@ -103,9 +105,9 @@ function facts(project: Project): HTMLElement {
   );
 }
 
-function fact(name: string, values: (HTMLElement | null)[]): HTMLElement[] {
+function fact(name: string, values: (HTMLElement | null)[], className?: string): HTMLElement[] {
   const present = values.filter((value) => value !== null);
-  return present.length > 0 ? [h('div', {}, h('dt', {}, name), h('dd', {}, ...present))] : [];
+  return present.length > 0 ? [h('div', { class: className }, h('dt', {}, name), h('dd', {}, ...present))] : [];
 }
 
 function remoteImage(image: string | null): HTMLElement | null {

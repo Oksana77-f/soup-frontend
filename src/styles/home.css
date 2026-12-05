@@ -44,6 +44,12 @@
   --max-size: max(6rem, (min(100svh, 72rem) - 13rem) / (0.36 + 0.92 * var(--lines)));
   color: light-dark(#c52c02, #1c0905);
 }
+/* On a phone the links of the header can take two lines. The name starts below them. */
+@media (max-width: 30rem) {
+  .hero > .hero-stage {
+    padding-block-start: calc(var(--above) + 0.5rem);
+  }
+}
 .page-header:has(+ .home) {
   position: relative;
   z-index: 1;
@@ -87,6 +93,10 @@
 .overview [data-status],
 .overview li {
   --status: var(--ink);
+}
+.overview-more p {
+  font-size: max(0.9375rem, 14px);
+  font-weight: 500;
 }
 .overview a {
   font-size: 1.25rem;
@@ -163,15 +173,23 @@
   flex-direction: column;
 }
 .card .art {
-  flex: 1 0 11rem;
+  /* The same low strip on every card, so the text starts at one height. */
+  flex: none;
+  height: 7.5rem;
   border-radius: var(--radius) var(--radius) 0 0;
 }
 .card-text {
-  display: grid;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   gap: 0.875rem;
-  align-content: start;
   min-width: 0;
   padding: var(--pad);
+}
+/* Cards in one row are as tall as the tallest. Who it is for stays at the bottom. */
+.card-audience {
+  margin-block-start: auto;
+  padding-block-start: 0.5rem;
 }
 .card h3 {
   font-size: 1.75rem;
@@ -242,12 +260,7 @@
 }
 
 @container (min-width: 40rem) {
-  .card-text {
-    display: flex;
-    flex-direction: column;
-  }
   .card-audience {
-    margin-block-start: auto;
     padding-block-start: 1rem;
   }
   .card-layout {
@@ -256,6 +269,7 @@
   }
   .card .art {
     order: 1;
+    height: auto;
     min-height: 20rem;
     border-radius: 0 var(--radius) var(--radius) 0;
   }
@@ -354,7 +368,3 @@
   }
 }
 
-/* The overview links lead here. The margin keeps the drawing above in view. */
-.card .status {
-  scroll-margin-block-start: 14rem;
-}

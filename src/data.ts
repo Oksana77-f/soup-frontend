@@ -65,8 +65,18 @@ export async function loadSite(): Promise<Site> {
  */
 export function readSite(raw: unknown): Site {
   const root = record(raw);
+  if (!Array.isArray(root.projects) && !root.company) throw new Error('site.json has no company and no projects');
   const company = record(root.company);
-  const rawProjects = list(root.projects).map(record);
+  // A project without an id has no address. A repeated id would open the first one only.
+  const ids = new Set<string>();
+  const rawProjects = list(root.projects)
+    .map(record)
+    .filter((project) => {
+      const id = text(project.id);
+      if (id === null || ids.has(id)) return false;
+      ids.add(id);
+      return true;
+    });
   const projects = rawProjects.map(readProject);
   connectFamilies(projects, rawProjects);
 
@@ -85,7 +95,7 @@ export function readSite(raw: unknown): Site {
 function readProject(raw: Record<string, unknown>): Project {
   return {
     id: text(raw.id) ?? '',
-    name: text(raw.name) ?? '',
+    name: text(raw.name) ?? text(raw.id) ?? '',
     status: text(raw.status) ?? '',
     statusNote: text(raw.status_note),
     tagline: text(raw.tagline),

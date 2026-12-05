@@ -1,14 +1,14 @@
 import { projectArt } from '../art';
 import type { Company, Project, Site } from '../data';
-import { dataText, h, headingSize, splitParagraphs } from '../dom';
+import { dataText, group, h, headingSize, splitParagraphs } from '../dom';
 import { cardSection, projectHref } from '../router';
-import { STATUSES, STATUS_KEYS, statusBadge, statusDot, statusKey, statusText, type StatusKey } from '../status';
+import { statusBadge, statusDot, statusKey, statusText } from '../status';
 import { followPointer, wordmark } from '../wordmark';
 import { filterBar } from './filters';
 import { cardSpans } from './grid';
 import { highlightList } from './parts';
 
-/** With more projects the overview on the first screen shows totals, not names. */
+/** With more projects the last place of the overview links to the whole list. */
 const MAX_NAMES_IN_OVERVIEW = 6;
 /** A longer opening paragraph moves below the first screen. */
 const MAX_INTRO_LENGTH = 320;
@@ -27,7 +27,7 @@ export function homeView({ company, projects }: Site): HTMLElement {
     h(
       'section',
       { class: 'projects', id: '/projects', 'aria-labelledby': 'projects-title' },
-      h('h2', { id: 'projects-title' }, 'What each project does'),
+      projects.length > 0 && h('h2', { id: 'projects-title' }, 'What each project does'),
       filterBar(projects, (matching) => cards.replaceChildren(...projectCards(matching))),
       cards,
     ),
@@ -45,7 +45,7 @@ function hero(company: Company, intro: string | null, projects: Project[]): HTML
     'section',
     { class: 'hero' },
     h('div', { class: 'hero-stage', 'aria-hidden': 'true' }, wordmark(company.name)),
-    h('div', { class: 'hero-text' }, tagline, dataText('p', intro, 'hero-intro')),
+    group('div', { class: 'hero-text' }, tagline, dataText('p', intro, 'hero-intro')),
     overview(projects),
   );
   followPointer(section);
@@ -53,44 +53,39 @@ function hero(company: Company, intro: string | null, projects: Project[]): HTML
 }
 
 /** Answers the visitor's first question before they scroll: can I use it today? */
-function overview(projects: Project[]): HTMLElement {
-  const rows =
-    projects.length <= MAX_NAMES_IN_OVERVIEW
-      ? projects.map((project) => overviewRow(projectHref(project.id), project.name, project.status))
-      : STATUS_KEYS.map((key): [StatusKey, Project[]] => [
-          key,
-          projects.filter((project) => statusKey(project.status) === key),
-        ])
-          .filter(([, group]) => group.length > 0)
-          .map(([key, group]) =>
-            overviewRow(`#/${key}`, group.length === 1 ? '1 project' : `${group.length} projects`, key),
-          );
-  return h('ul', { class: 'overview', 'aria-label': 'What you can use today' }, ...rows);
-}
-
-function overviewRow(href: string, name: string, status: string): HTMLElement {
-  const text = status === 'other' ? STATUSES.other.meaning : statusText(status, 'meaning');
+function overview(projects: Project[]): HTMLElement | null {
+  if (projects.length === 0) return null;
+  const isLong = projects.length > MAX_NAMES_IN_OVERVIEW;
+  const shown = isLong ? projects.slice(0, MAX_NAMES_IN_OVERVIEW - 1) : projects;
+  const rest = projects.length - shown.length;
   return h(
-    'li',
-    { 'data-status': statusKey(status) },
-    h('a', { href, dir: 'auto' }, name),
-    h('p', { class: 'status' }, statusDot(), dataText('span', text)),
+    'ul',
+    { class: 'overview', 'aria-label': 'What you can use today' },
+    ...shown.map((project) =>
+      h(
+        'li',
+        { 'data-status': statusKey(project.status) },
+        h('a', { href: projectHref(project.id), dir: 'auto' }, project.name),
+        h('p', { class: 'status' }, statusDot(), dataText('span', statusText(project.status, 'meaning'))),
+      ),
+    ),
+    isLong &&
+      h(
+        'li',
+        { class: 'overview-more' },
+        h('a', { href: '#/projects' }, `${rest} more projects`),
+        h('p', {}, 'All of them are below'),
+      ),
   );
 }
 
 function projectCards(projects: Project[]): HTMLElement[] {
   const onTablet = cardSpans(projects, 2);
   const onDesktop = cardSpans(projects, 3);
-  const seen = new Set<StatusKey>();
   return projects.map((project, index) => {
     const element = card(project);
     element.style.setProperty('--tablet-span', String(onTablet[index]));
     element.style.setProperty('--desktop-span', String(onDesktop[index]));
-
-    // The links in the overview lead to the first card with their status.
-    const key = statusKey(project.status);
-    if (!seen.has(key)) element.querySelector('.status')!.id = `/${key}`;
-    seen.add(key);
     return element;
   });
 }

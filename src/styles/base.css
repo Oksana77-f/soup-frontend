@@ -131,8 +131,7 @@ select,
 label {
   cursor: pointer;
 }
-[hidden],
-div:empty {
+[hidden] {
   display: none !important;
 }
 :focus-visible {
@@ -147,6 +146,21 @@ h1[tabindex]:focus {
   width: 1px;
   height: 1px;
   clip-path: inset(50%);
+}
+/* Waits above the window until it gets the focus. */
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  inset: 0 auto auto 0.5rem;
+  translate: 0 -150%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 500;
+}
+.skip-link:focus {
+  translate: 0 0.5rem;
 }
 .button {
   display: inline-block;
@@ -329,6 +343,13 @@ h1[tabindex]:focus {
 }
 .footer-projects li {
   color: var(--ink-soft);
+}
+.footer-all {
+  grid-column: 1 / -1;
+}
+.footer-all ul {
+  columns: 3 11rem;
+  column-gap: 1.5rem;
 }
 .page-footer li > * {
   display: inline-block;

@@ -29,7 +29,7 @@ export function statusKey(status: string): StatusKey {
 /** A status we do not know is shown exactly as given in the data. */
 export function statusText(status: string, field: keyof StatusInfo): string {
   const key = statusKey(status);
-  return key === 'other' ? status : STATUSES[key][field];
+  return key === 'other' ? status || STATUSES.other[field] : STATUSES[key][field];
 }
 
 export function statusBadge(status: string): HTMLElement {

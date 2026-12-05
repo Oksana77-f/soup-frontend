@@ -16,6 +16,15 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   return element;
 }
 
+/** The same as h(), but without any content there is no element at all. */
+export function group<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  attributes: Attributes,
+  ...children: Child[]
+): HTMLElementTagNameMap[K] | null {
+  return children.some(isPresent) ? h(tag, attributes, ...children) : null;
+}
+
 /** Creates an inline SVG picture made of paths. */
 export function svg(viewBox: string, attributes: Attributes, ...paths: Attributes[]): SVGSVGElement {
   const namespace = 'http://www.w3.org/2000/svg';
