@@ -50,6 +50,12 @@
     padding-block-start: calc(var(--above) + 0.5rem);
   }
 }
+/* The copies are soft, like a shadow, so the name does not look doubled. */
+.hero-stage .wordmark-name::before,
+.hero-stage .wordmark-name::after {
+  filter: blur(6px);
+  opacity: 0.75;
+}
 .page-header:has(+ .home) {
   position: relative;
   z-index: 1;

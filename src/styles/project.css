@@ -59,6 +59,12 @@
   color: light-dark(#ffe6da, #3b1007);
   translate: 0.06em 0.2em;
 }
+/* Strongly blurred, the copies read as a glow behind the name. */
+.project-header h1::before,
+.project-header h1::after {
+  filter: blur(6px);
+  opacity: 0.55;
+}
 .project-tagline {
   max-width: 45ch;
   font-size: clamp(1.25rem, 2.2vw, 1.75rem);
