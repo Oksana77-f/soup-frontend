@@ -48,4 +48,7 @@ The site is now in `dist`. `npm run package` also packs it into `dist.zip` with 
 
 **AI tools.** Claude Code drew design options, rendered the 3D ring, and wrote the code, the checks and the first draft of this file. I chose the stack and the design, reviewed the result and answer for it.
 
-The Onest font is used under the SIL Open Font License (`src/fonts/LICENSE.txt`).
+## Licences
+
+- The Onest font is used under the SIL Open Font License (`src/fonts/LICENSE.txt`).
+- The ring (`src/wordmark/ring.webp`) and the ornament (`src/ornament/star.svg`) were made for this site and can be used with it.

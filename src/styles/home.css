@@ -173,22 +173,18 @@
   flex-direction: column;
 }
 .card .art {
-  /* The same low strip on every card, so the text starts at one height. */
-  flex: none;
-  height: 7.5rem;
+  /* A low strip that grows into the space a shorter text leaves in its row. */
+  flex: 1 0 7.5rem;
   border-radius: var(--radius) var(--radius) 0 0;
 }
 .card-text {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: 0.875rem;
   min-width: 0;
   padding: var(--pad);
 }
-/* Cards in one row are as tall as the tallest. Who it is for stays at the bottom. */
 .card-audience {
-  margin-block-start: auto;
   padding-block-start: 0.5rem;
 }
 .card h3 {
@@ -260,7 +256,9 @@
 }
 
 @container (min-width: 40rem) {
+  /* Beside the drawing, Who it is for stays at the bottom of the card. */
   .card-audience {
+    margin-block-start: auto;
     padding-block-start: 1rem;
   }
   .card-layout {
@@ -269,7 +267,6 @@
   }
   .card .art {
     order: 1;
-    height: auto;
     min-height: 20rem;
     border-radius: 0 var(--radius) var(--radius) 0;
   }

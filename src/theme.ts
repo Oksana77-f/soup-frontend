@@ -1,13 +1,12 @@
 import { h } from './dom';
 
 const darkSystem = matchMedia('(prefers-color-scheme: dark)');
+// The switch is created again on every view. One listener updates whichever is on the page.
+darkSystem.addEventListener('change', () => document.querySelectorAll<HTMLElement>('.theme-switch').forEach(label));
 
 /** Follows the system until the visitor presses the switch. */
 export function themeSwitch(): HTMLButtonElement {
   const button = h('button', { class: 'theme-switch', type: 'button' });
-  const update = () => {
-    button.textContent = isDark() ? 'Light theme' : 'Dark theme';
-  };
   button.addEventListener('click', () => {
     const theme = isDark() ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
@@ -16,12 +15,14 @@ export function themeSwitch(): HTMLButtonElement {
     } catch {
       // Storage can be blocked. The switch still works until the page is closed.
     }
-    update();
+    label(button);
   });
-  // The button is created again on every view, so the latest one owns the listener.
-  darkSystem.onchange = update;
-  update();
+  label(button);
   return button;
+}
+
+function label(button: HTMLElement): void {
+  button.textContent = isDark() ? 'Light theme' : 'Dark theme';
 }
 
 function isDark(): boolean {

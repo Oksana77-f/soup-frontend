@@ -16,7 +16,7 @@ export const STATUSES: Record<StatusKey, StatusInfo> = {
   released: { label: 'Released', meaning: 'Released, ready to use today', answer: 'Yes' },
   beta: { label: 'Beta', meaning: 'Beta, open to try', answer: 'Only as a beta' },
   in_development: { label: 'In development', meaning: 'In development, not available yet', answer: 'Not yet' },
-  other: { label: 'Other', meaning: 'Other status', answer: 'See the project' },
+  other: { label: 'Other', meaning: 'Status not given', answer: 'Not stated' },
   archived: { label: 'Archived', meaning: 'Archived, no longer developed', answer: 'No longer' },
 };
 
@@ -26,10 +26,12 @@ export function statusKey(status: string): StatusKey {
   return STATUS_KEYS.find((key) => key === status && key !== 'other') ?? 'other';
 }
 
-/** A status we do not know is shown exactly as given in the data. */
+/** A status we do not know is shown exactly as given in the data, marked as a status. */
 export function statusText(status: string, field: keyof StatusInfo): string {
   const key = statusKey(status);
-  return key === 'other' ? status || STATUSES.other[field] : STATUSES[key][field];
+  if (key !== 'other') return STATUSES[key][field];
+  if (!status) return STATUSES.other[field];
+  return field === 'meaning' ? `Status: ${status}` : status;
 }
 
 export function statusBadge(status: string): HTMLElement {
